@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="ro"><head><meta charset="utf-8"><title>Raport - Validator numere de inmatriculare (AFD)</title>
+<style>
+@page { size: A4; margin: 20mm 18mm; }
+body { font: 11pt/1.5 Georgia, "Times New Roman", serif; color:#111; max-width: 175mm; margin: 24px auto; padding: 0 12px; }
+h1 { font-size: 19pt; margin: 0 0 2px; }
+h2 { font-size: 13pt; margin: 22px 0 6px; }
+.sub { color:#444; margin-bottom: 14px; }
+table { border-collapse: collapse; margin: 8px 0; }
+td, th { border: 1px solid #888; padding: 2px 9px; font-size: 10pt; vertical-align: top; }
+th { background: #eee; }
+td.l { white-space: nowrap; font-family: Consolas, monospace; }
+.delta td, .delta th { text-align:center; min-width: 38px; }
+.delta td.l { text-align:left; }
+.mono { font-family: Consolas, monospace; }
+.cols { display:flex; gap: 28px; align-items:flex-start; }
+svg { width: 100%; height:auto; border: 1px solid #ccc; margin: 6px 0; }
+.fig { font-size: 9.5pt; color:#444; margin: 0 0 8px; }
+.todo { background:#fff3b0; padding:0 3px; }
+@media print { .todo { background:none; } }
+</style></head><body>
+
+<h1>Raport de laborator: validator de numere de inmatriculare</h1>
+<div class="sub">Simulator AFD, Limbaje Formale si Automate<br>Echipa: Andrei Vataselu, Stanciu Iustin-Mihai, Sincaru Nicola-Diana &middot; grupa 322</div>
+
+<h2>1. Ce am ales</h2>
+<p>Dintre cele trei aplicatii propuse am facut doar prima, A1, validatorul de numere de inmatriculare. Este cea recomandata in enunt si arata bine ideea ca starea e singura memorie a automatului: ca sa stie cate litere sau cifre mai are de citit, automatul numara, iar numaratul se face prin stari.</p>
+<p>Automatul a fost desenat in editorul nostru si e salvat in <span class="mono">src/Dfa.Core/Examples/license-plate.dfa.json</span>. Ecranul dedicat se numeste NrAuto (meniul NrAuto din aplicatie) si foloseste varianta cu codurile reale de judet (<span class="mono">license-plate-counties.dfa.json</span>, 27 de stari, bonusul din enunt): un camp de text care se face verde sau rosu pe masura ce scrii, cu mesajul de tipul &bdquo;Format incomplet: se asteapta 3 litere&rdquo;. Mesajul vine direct din descrierea starii curente, nu din cod scris separat. Butonul &bdquo;Arata automatul&rdquo; deschide simulatorul cu ce ai scris deja in camp.</p>
+
+<h2>2. Formatul si alfabetul</h2>
+<p>Am implementat formatul simplificat din enunt: cod de judet, spatiu, cifre, spatiu, trei litere.</p>
+<ul>
+<li>Bucuresti: doar litera <span class="mono">B</span>, apoi 2 sau 3 cifre (<span class="mono">B 12 ABC</span>, <span class="mono">B 123 ABC</span>);</li>
+<li>celelalte judete: doua litere si exact 2 cifre (<span class="mono">CJ 12 ABC</span>);</li>
+<li>la sfarsit exact trei litere. Se accepta doar majuscule.</li>
+</ul>
+<p>Alfabetul este &Sigma; = {B, L, C, _}. Litera <b>B</b> este simbol de sine statator, pentru ca este singura litera care poate forma singura codul (Bucuresti). Restul sunt clase de simboluri: <b>L</b> = celelalte litere A&ndash;Z, <b>C</b> = cifrele 0&ndash;9, <b>_</b> = spatiul. Fara clase ar fi fost 25 de sageti pe fiecare tranzitie cu litere.</p>
+
+<h2>3. Desenul automatului</h2>
+<svg viewBox="40 70 1220 440" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Desenul automatului pentru numere de inmatriculare">
+<defs><marker id="ar" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto"><path d="M0,0 L9,4.5 L0,9 z" fill="#222"/></marker></defs>
+<g font-family="Consolas, monospace" font-size="19" fill="#222" stroke="none">
+<line x1="126.0" y1="250.0" x2="192.0" y2="250.0" stroke="#222" stroke-width="1.4" marker-end="url(#ar)"/>
+<text x="159.0" y="242.0" text-anchor="middle" font-size="22" font-weight="bold" fill="#1a4f8b">B</text>
+<line x1="118.4" y1="231.6" x2="201.6" y2="148.4" stroke="#222" stroke-width="1.4" marker-end="url(#ar)"/>
+<text x="142.0" y="184.0" text-anchor="middle" font-size="22" font-weight="bold" fill="#1a4f8b">L</text>
+<line x1="238.4" y1="231.6" x2="320.2" y2="149.8" stroke="#222" stroke-width="1.4" marker-end="url(#ar)"/>
+<text x="284.0" y="176.0" text-anchor="middle" font-size="22" font-weight="bold" fill="#1a4f8b">B, L</text>
+<line x1="238.4" y1="268.4" x2="320.2" y2="350.2" stroke="#222" stroke-width="1.4" marker-end="url(#ar)"/>
+<text x="279.3" y="301.3" text-anchor="middle" font-size="22" font-weight="bold" fill="#1a4f8b">_</text>
+<line x1="366.0" y1="130.0" x2="432.0" y2="130.0" stroke="#222" stroke-width="1.4" marker-end="url(#ar)"/>
+<text x="399.0" y="122.0" text-anchor="middle" font-size="22" font-weight="bold" fill="#1a4f8b">_</text>
+<line x1="366.0" y1="370.0" x2="432.0" y2="370.0" stroke="#222" stroke-width="1.4" marker-end="url(#ar)"/>
+<text x="399.0" y="362.0" text-anchor="middle" font-size="22" font-weight="bold" fill="#1a4f8b">C</text>
+<line x1="486.0" y1="370.0" x2="552.0" y2="370.0" stroke="#222" stroke-width="1.4" marker-end="url(#ar)"/>
+<text x="519.0" y="362.0" text-anchor="middle" font-size="22" font-weight="bold" fill="#1a4f8b">C</text>
+<line x1="601.6" y1="384.4" x2="676.7" y2="434.5" stroke="#222" stroke-width="1.4" marker-end="url(#ar)"/>
+<text x="639.2" y="401.4" text-anchor="middle" font-size="22" font-weight="bold" fill="#1a4f8b">C</text>
+<line x1="603.3" y1="358.4" x2="795.0" y2="262.5" stroke="#222" stroke-width="1.4" marker-end="url(#ar)"/>
+<text x="699.1" y="302.4" text-anchor="middle" font-size="22" font-weight="bold" fill="#1a4f8b">_</text>
+<line x1="713.4" y1="427.7" x2="805.6" y2="274.0" stroke="#222" stroke-width="1.4" marker-end="url(#ar)"/>
+<text x="759.5" y="342.9" text-anchor="middle" font-size="22" font-weight="bold" fill="#1a4f8b">_</text>
+<line x1="486.0" y1="130.0" x2="552.0" y2="130.0" stroke="#222" stroke-width="1.4" marker-end="url(#ar)"/>
+<text x="519.0" y="122.0" text-anchor="middle" font-size="22" font-weight="bold" fill="#1a4f8b">C</text>
+<line x1="606.0" y1="130.0" x2="672.0" y2="130.0" stroke="#222" stroke-width="1.4" marker-end="url(#ar)"/>
+<text x="639.0" y="122.0" text-anchor="middle" font-size="22" font-weight="bold" fill="#1a4f8b">C</text>
+<line x1="718.4" y1="148.4" x2="800.2" y2="230.2" stroke="#222" stroke-width="1.4" marker-end="url(#ar)"/>
+<text x="759.3" y="181.3" text-anchor="middle" font-size="22" font-weight="bold" fill="#1a4f8b">_</text>
+<line x1="846.0" y1="250.0" x2="912.0" y2="250.0" stroke="#222" stroke-width="1.4" marker-end="url(#ar)"/>
+<text x="879.0" y="242.0" text-anchor="middle" font-size="22" font-weight="bold" fill="#1a4f8b">B, L</text>
+<line x1="966.0" y1="250.0" x2="1032.0" y2="250.0" stroke="#222" stroke-width="1.4" marker-end="url(#ar)"/>
+<text x="999.0" y="242.0" text-anchor="middle" font-size="22" font-weight="bold" fill="#1a4f8b">B, L</text>
+<line x1="1086.0" y1="250.0" x2="1152.0" y2="250.0" stroke="#222" stroke-width="1.4" marker-end="url(#ar)"/>
+<text x="1119.0" y="242.0" text-anchor="middle" font-size="22" font-weight="bold" fill="#1a4f8b">B, L</text>
+<line x1="246.0" y1="130.0" x2="314.0" y2="130.0" stroke="#222" stroke-width="1.4" marker-end="url(#ar)"/>
+<text x="280.0" y="122.0" text-anchor="middle" font-size="22" font-weight="bold" fill="#1a4f8b">B, L</text>
+<circle cx="100" cy="250" r="26" fill="#fff" stroke="#222" stroke-width="1.6"/>
+<text x="100" y="255" text-anchor="middle" font-size="19">q0</text>
+<circle cx="220" cy="250" r="26" fill="#fff" stroke="#222" stroke-width="1.6"/>
+<text x="220" y="255" text-anchor="middle" font-size="19">q1</text>
+<circle cx="220" cy="130" r="26" fill="#fff" stroke="#222" stroke-width="1.6"/>
+<text x="220" y="135" text-anchor="middle" font-size="19">q3</text>
+<circle cx="340" cy="130" r="26" fill="#fff" stroke="#222" stroke-width="1.6"/>
+<text x="340" y="135" text-anchor="middle" font-size="19">q2</text>
+<circle cx="340" cy="370" r="26" fill="#fff" stroke="#222" stroke-width="1.6"/>
+<text x="340" y="375" text-anchor="middle" font-size="19">B0</text>
+<circle cx="460" cy="370" r="26" fill="#fff" stroke="#222" stroke-width="1.6"/>
+<text x="460" y="375" text-anchor="middle" font-size="19">B1</text>
+<circle cx="580" cy="370" r="26" fill="#fff" stroke="#222" stroke-width="1.6"/>
+<text x="580" y="375" text-anchor="middle" font-size="19">B2</text>
+<circle cx="700" cy="450" r="26" fill="#fff" stroke="#222" stroke-width="1.6"/>
+<text x="700" y="455" text-anchor="middle" font-size="19">B3</text>
+<circle cx="460" cy="130" r="26" fill="#fff" stroke="#222" stroke-width="1.6"/>
+<text x="460" y="135" text-anchor="middle" font-size="19">J0</text>
+<circle cx="580" cy="130" r="26" fill="#fff" stroke="#222" stroke-width="1.6"/>
+<text x="580" y="135" text-anchor="middle" font-size="19">J1</text>
+<circle cx="700" cy="130" r="26" fill="#fff" stroke="#222" stroke-width="1.6"/>
+<text x="700" y="135" text-anchor="middle" font-size="19">J2</text>
+<circle cx="820" cy="250" r="26" fill="#fff" stroke="#222" stroke-width="1.6"/>
+<text x="820" y="255" text-anchor="middle" font-size="19">S</text>
+<circle cx="940" cy="250" r="26" fill="#fff" stroke="#222" stroke-width="1.6"/>
+<text x="940" y="255" text-anchor="middle" font-size="19">T1</text>
+<circle cx="1060" cy="250" r="26" fill="#fff" stroke="#222" stroke-width="1.6"/>
+<text x="1060" y="255" text-anchor="middle" font-size="19">T2</text>
+<circle cx="1180" cy="250" r="26" fill="#fff" stroke="#222" stroke-width="1.6"/>
+<circle cx="1180" cy="250" r="21" fill="none" stroke="#222" stroke-width="1.2"/>
+<text x="1180" y="255" text-anchor="middle" font-size="19">T3</text>
+<line x1="30" y1="250" x2="72" y2="250" stroke="#222" stroke-width="1.4" marker-end="url(#ar)"/>
+</g></svg>
+<p class="fig">Figura 1. AFD-ul din editor (pozitiile sunt cele salvate in fisier). Stare initiala q0, stare finala T3. Ramura de sus este judetul, cea de jos Bucurestiul. Litera B are sageata ei, pentru ca doar ea poate sta singura; &bdquo;B, L&rdquo; inseamna ca ambele simboluri duc in aceeasi stare.</p>
+<p>Partea care ne-a dat de gandit a fost Bucurestiul. Dupa prima litera automatul nu poate sti inca daca urmeaza a doua litera sau un spatiu. Daca prima litera este B, din q1 pot pleca trei sageti (B, L si _); daca este orice alta litera, automatul intra in q3, unde spatiul nu mai e voie si trebuie sa vina a doua litera. De acolo drumurile se despart: pe cel de jos numaram 2 sau 3 cifre (B0 pana la B3), pe cel de sus exact 2 (J0 pana la J2). Se intalnesc iar in S, dupa al doilea spatiu, de unde numaram cele trei litere finale. Daca ar fi fost o singura ramura pentru cifre, &bdquo;CJ 123 ABC&rdquo; ar fi trecut, de aceea sunt doua.</p>
+
+<h2>4. Tabelul de tranzitii</h2>
+<table class="delta"><tr><th>&delta;</th><th>B</th><th>L</th><th>C</th><th>_</th></tr><tr><td class="l">&rarr; q0</td><td>q1</td><td>q3</td><td>&ndash;</td><td>&ndash;</td></tr><tr><td class="l">q1</td><td>q2</td><td>q2</td><td>&ndash;</td><td>B0</td></tr><tr><td class="l">q2</td><td>&ndash;</td><td>&ndash;</td><td>&ndash;</td><td>J0</td></tr><tr><td class="l">q3</td><td>q2</td><td>q2</td><td>&ndash;</td><td>&ndash;</td></tr><tr><td class="l">B0</td><td>&ndash;</td><td>&ndash;</td><td>B1</td><td>&ndash;</td></tr><tr><td class="l">B1</td><td>&ndash;</td><td>&ndash;</td><td>B2</td><td>&ndash;</td></tr><tr><td class="l">B2</td><td>&ndash;</td><td>&ndash;</td><td>B3</td><td>S</td></tr><tr><td class="l">B3</td><td>&ndash;</td><td>&ndash;</td><td>&ndash;</td><td>S</td></tr><tr><td class="l">J0</td><td>&ndash;</td><td>&ndash;</td><td>J1</td><td>&ndash;</td></tr><tr><td class="l">J1</td><td>&ndash;</td><td>&ndash;</td><td>J2</td><td>&ndash;</td></tr><tr><td class="l">J2</td><td>&ndash;</td><td>&ndash;</td><td>&ndash;</td><td>S</td></tr><tr><td class="l">S</td><td>T1</td><td>T1</td><td>&ndash;</td><td>&ndash;</td></tr><tr><td class="l">T1</td><td>T2</td><td>T2</td><td>&ndash;</td><td>&ndash;</td></tr><tr><td class="l">T2</td><td>T3</td><td>T3</td><td>&ndash;</td><td>&ndash;</td></tr><tr><td class="l">* T3</td><td>&ndash;</td><td>&ndash;</td><td>&ndash;</td><td>&ndash;</td></tr></table>
+<p class="fig">&rarr; stare initiala, * stare finala, &ndash; tranzitie lipsa. Sunt 15 stari si 22 de tranzitii (cele cu B si L din tabel sunt tranzitii separate).</p>
+<p>Nu am adaugat stare-capcana. Orice celula goala inseamna blocaj, iar aplicatia afiseaza la respingere unde s-a oprit, de exemplu &bdquo;din B1 nu exista tranzitie pe ' ' (clasa _, pozitia 4)&rdquo;. Daca cineva vrea automatul complet, butonul &bdquo;Completeaza cu stare-capcana&rdquo; il face.</p>
+
+<h2>5. Ce inseamna fiecare stare</h2>
+<table><tr><td class="l">q0</td><td>Nu am citit nimic. Urmeaza prima litera a codului.</td></tr><tr><td class="l">q1</td><td>Am citit litera B. Daca vine spatiu, este Bucuresti; daca vine o litera, e cod de judet din doua litere.</td></tr><tr><td class="l">q2</td><td>Codul de judet are cele doua litere. Trebuie sa urmeze spatiul.</td></tr><tr><td class="l">q3</td><td>Am citit o litera diferita de B. Singura ei varianta este cod de judet din doua litere, deci urmeaza obligatoriu a doua litera.</td></tr><tr><td class="l">B0</td><td>Bucuresti, dupa spatiu. Nu am nicio cifra, trebuie sa vina cel putin doua.</td></tr><tr><td class="l">B1</td><td>Bucuresti, o cifra citita.</td></tr><tr><td class="l">B2</td><td>Bucuresti, doua cifre. De aici merge si spatiul (numar de 2 cifre), si a treia cifra.</td></tr><tr><td class="l">B3</td><td>Bucuresti, trei cifre. Singurul lucru permis este spatiul.</td></tr><tr><td class="l">J0</td><td>Judet, dupa spatiu. Nu am nicio cifra, trebuie exact doua.</td></tr><tr><td class="l">J1</td><td>Judet, o cifra citita. Mai trebuie una.</td></tr><tr><td class="l">J2</td><td>Judet, doua cifre. Acum trebuie spatiul (o a treia cifra nu e voie).</td></tr><tr><td class="l">S</td><td>Ambele ramuri ajung aici dupa al doilea spatiu. Urmeaza cele trei litere de la final.</td></tr><tr><td class="l">T1</td><td>Prima litera din final citita.</td></tr><tr><td class="l">T2</td><td>A doua litera din final citita.</td></tr><tr><td class="l">T3</td><td>Am citit trei litere. Numarul e complet, singura stare finala. Orice caracter in plus duce la respingere.</td></tr></table>
+
+<h2>6. Cuvinte de test</h2>
+<p>Sunt 20 de cuvinte, salvate in fisierul automatului si rulate din tabul de teste in lot (toate trec). Primele opt sunt acceptate, restul respinse. Ultimele doua arata ca doar B poate sta singura ca cod. Am incercat sa acoperim fiecare mod in care se poate strica un numar: prea putine sau prea multe cifre, litere in loc de cifre, spatii lipsa, o litera in plus la final, cod de trei litere, litere mici.</p>
+<table><tr><td class="mono">B&nbsp;12&nbsp;ABC</td><td>acceptat</td></tr><tr><td class="mono">B&nbsp;123&nbsp;ABC</td><td>acceptat</td></tr><tr><td class="mono">B&nbsp;001&nbsp;ZZZ</td><td>acceptat</td></tr><tr><td class="mono">CJ&nbsp;12&nbsp;ABC</td><td>acceptat</td></tr><tr><td class="mono">AB&nbsp;01&nbsp;XYZ</td><td>acceptat</td></tr><tr><td class="mono">IF&nbsp;99&nbsp;AAA</td><td>acceptat</td></tr><tr><td class="mono">TM&nbsp;07&nbsp;BOB</td><td>acceptat</td></tr><tr><td class="mono">VN&nbsp;10&nbsp;QWE</td><td>acceptat</td></tr><tr><td class="mono"><i>cuvantul&nbsp;vid</i></td><td>respins</td></tr><tr><td class="mono">CJ&nbsp;123&nbsp;ABC</td><td>respins</td></tr><tr><td class="mono">B&nbsp;1&nbsp;ABC</td><td>respins</td></tr><tr><td class="mono">B&nbsp;1234&nbsp;ABC</td><td>respins</td></tr><tr><td class="mono">CJ12ABC</td><td>respins</td></tr><tr><td class="mono">CJ&nbsp;12&nbsp;AB</td><td>respins</td></tr><tr><td class="mono">CJ&nbsp;12&nbsp;ABCD</td><td>respins</td></tr><tr><td class="mono">CJ&nbsp;1A&nbsp;ABC</td><td>respins</td></tr><tr><td class="mono">ABC&nbsp;12&nbsp;XYZ</td><td>respins</td></tr><tr><td class="mono">cj&nbsp;12&nbsp;abc</td><td>respins</td></tr><tr><td class="mono">A&nbsp;12&nbsp;ABC</td><td>respins</td></tr><tr><td class="mono">X&nbsp;123&nbsp;ABC</td><td>respins</td></tr></table>
+
+<h2>7. Teste automate</h2>
+<p>Motorul si automatele sunt testate cu xUnit, fara interfata: 143 de teste (model, simulare, validator, generator de cuvinte, serializare, istoric undo/redo, automatele din enunt si cel pentru numere). Acoperirea masurata cu coverlet pe <span class="mono">Dfa.Core</span> este de 99% pe linii si 96% pe ramuri, peste pragul de 70%. Comanda:</p>
+<p class="mono" style="font-size:9.5pt">dotnet test tests/Dfa.Tests --settings tests/Dfa.Tests/coverage.runsettings --collect:"XPlat Code Coverage"</p>
+
+<h2>8. Ce nu merge perfect</h2>
+<ul>
+<li>Automatul simplu din <span class="mono">license-plate.dfa.json</span> verifica doar forma: doar B poate sta singura, dar orice pereche de litere este acceptata ca judet (<span class="mono">XY 12 ABC</span> trece). Lista reala de judete o verifica varianta din ecranul NrAuto, care are mai multe stari si nu incape intr-un desen la fel de simplu.</li>
+<li>Nu verificam sufixele speciale (numere temporare, diplomatice etc.).</li>
+<li>Aplicatiile A2 si A3 nu sunt facute.</li>
+</ul>
+
+<h2>9. Contributia fiecaruia</h2>
+<p><b>Andrei Vataselu:</b> motorul <span class="mono">Dfa.Core</span> (modelul automatului, simularea pas cu pas, validarea, generatorul de cuvinte, serializarea JSON), testele pentru el si masurarea acoperirii cu coverlet.<br>
+<b>Stanciu Iustin-Mihai:</b> editorul din <span class="mono">Dfa.App</span>: panza cu stari si tranzitii, tabelul de tranzitii, Undo / Redo, fereastra principala si temele.<br>
+<b>Sincaru Nicola-Diana:</b> aplicatia NrAuto (automatul pentru numere, exemplele JSON si cuvintele de test), simulatorul din interfata si acest raport.</p>
+</body></html>
