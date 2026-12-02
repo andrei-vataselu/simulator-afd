@@ -1,0 +1,36 @@
+{
+  "format": "dfa-simulator",
+  "version": 1,
+  "name": "Incepe cu a",
+  "alphabet": ["a", "b"],
+  "symbolClasses": [],
+  "states": ["q0", "q1", "capcana"],
+  "start": "q0",
+  "finals": ["q1"],
+  "transitions": [
+    { "from": "q0", "symbol": "a", "to": "q1" },
+    { "from": "q0", "symbol": "b", "to": "capcana" },
+    { "from": "q1", "symbol": "a", "to": "q1" },
+    { "from": "q1", "symbol": "b", "to": "q1" },
+    { "from": "capcana", "symbol": "a", "to": "capcana" },
+    { "from": "capcana", "symbol": "b", "to": "capcana" }
+  ],
+  "layout": {
+    "q0": { "x": 200, "y": 200 },
+    "q1": { "x": 450, "y": 120 },
+    "capcana": { "x": 450, "y": 300 }
+  },
+  "descriptions": {
+    "q0": "nimic citit inca",
+    "q1": "cuvantul a inceput cu a",
+    "capcana": "cuvantul a inceput cu b: nu poate fi acceptat niciodata"
+  },
+  "tests": [
+    { "word": "a", "expected": true },
+    { "word": "ab", "expected": true },
+    { "word": "abba", "expected": true },
+    { "word": "", "expected": false },
+    { "word": "b", "expected": false },
+    { "word": "ba", "expected": false }
+  ]
+}
