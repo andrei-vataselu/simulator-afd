@@ -25,5 +25,6 @@ public class NrAutoTests
         var screen = Screen(plate);
         Assert.False(screen.IsValid);
         Assert.True(screen.IsBlocked);
+        Assert.Contains("litere mari", screen.Message);
     }
 }

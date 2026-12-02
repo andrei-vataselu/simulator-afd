@@ -1,6 +1,7 @@
 namespace Dfa.App.RealApps.NrAuto;
 
 using System;
+using System.Linq;
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 using Dfa.App.Services;
@@ -64,6 +65,11 @@ public sealed partial class NrAutoViewModel : ObservableObject
             var description = _document.Descriptions[_run.CurrentState!];
             if (IsBlocked)
             {
+                if (_text.Any(char.IsLower))
+                {
+                    return "Format invalid: foloseste doar litere mari";
+                }
+
                 return "Format invalid: " + LowerFirst(description);
             }
 

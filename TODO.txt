@@ -1,0 +1,19 @@
+Ce mai ramane de facut
+
+Inainte de predare
+- Tabelul de executie pe hartie, completat de mana de fiecare student pentru 2 cuvinte
+  (traseele de verificare sunt in repeat.md, la final).
+- Prezentarea finala.
+- Fiecare coleg isi face commit-urile pe partea lui, cu contul lui, ca sa apara in istoric
+  (adaugati-i pe repo ca collaborators).
+- Verificat ca impartirea din README si din raport (sectiunea 9) corespunde cu ce a facut fiecare.
+- Raportul: deschis o data in browser si verificat desenul automatului.
+
+Optional
+- Aplicatiile A2 (parola) si A3 (identificator / numar), neincepute.
+- Shouldly in teste, recomandat in enunt dar nu obligatoriu.
+- Varianta cu coduri reale de judet (license-plate-counties.dfa.json) nu e legata de ecranul NrAuto
+  si nu e desenata in raport.
+
+Stiut
+- Automatul simplu accepta orice pereche de litere ca judet (XY 12 ABC trece); doar litera singura trebuie sa fie B.
