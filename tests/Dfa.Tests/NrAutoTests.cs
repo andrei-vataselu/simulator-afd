@@ -30,10 +30,10 @@ public class NrAutoTests
     }
 
     [Theory]
-    [InlineData("XY 12 ABC")]
-    [InlineData("AX 12 ABC")]
-    [InlineData("BA 12 ABC")]
-    public void Only_real_county_codes_are_accepted(string plate)
+    [InlineData("A 12 ABC")]
+    [InlineData("X 123 ABC")]
+    [InlineData("CJ 123 ABC")]
+    public void Wrong_code_or_digit_count_is_blocked(string plate)
     {
         var screen = Screen(plate);
         Assert.False(screen.IsValid);

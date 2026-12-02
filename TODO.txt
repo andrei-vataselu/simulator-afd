@@ -12,3 +12,8 @@ Inainte de predare
 Optional
 - Aplicatiile A2 (parola) si A3 (identificator / numar), neincepute.
 - Shouldly in teste, recomandat in enunt dar nu obligatoriu.
+- Varianta cu coduri reale de judet (license-plate-counties.dfa.json) nu e legata de ecranul NrAuto
+  si nu e desenata in raport.
+
+Stiut
+- Automatul simplu accepta orice pereche de litere ca judet (XY 12 ABC trece); doar litera singura trebuie sa fie B.
