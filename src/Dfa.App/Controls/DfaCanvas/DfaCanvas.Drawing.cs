@@ -38,7 +38,7 @@ public sealed partial class DfaCanvas
             var shape = ShapeOf(document, edge, edges);
             if (LastEdgeBrush(edge, brush) is { } last)
             {
-                DrawEdge(context, new Pen(last, LastEdgeThickness), last, typeface, shape, SymbolList.Format(edge.Symbols));
+                DrawEdge(context, new Pen(last, LastEdgeThickness), last, typeface, shape, SymbolList.Label(edge.Symbols));
                 continue;
             }
 
@@ -47,7 +47,7 @@ public sealed partial class DfaCanvas
             var edgePen = _selectedEdge == new EdgeRef(edge.From, edge.To) ? new Pen(brush, SelectedThickness)
                 : intoTrap ? new Pen(descriptionBrush, EdgeThickness) { DashStyle = DashStyle.Dash }
                 : pen;
-            DrawEdge(context, edgePen, intoTrap ? descriptionBrush : brush, typeface, shape, SymbolList.Format(edge.Symbols));
+            DrawEdge(context, edgePen, intoTrap ? descriptionBrush : brush, typeface, shape, SymbolList.Label(edge.Symbols));
         }
 
         foreach (var state in dfa.States)

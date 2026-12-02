@@ -17,7 +17,7 @@ dotnet run --project src/Dfa.App
 - Simulezi un cuvant pas cu pas, cu explicatia fiecarui pas, sau il rulezi direct pana la capat.
 - Pastrezi o lista de cuvinte de test cu rezultatul asteptat si le rulezi toate deodata; generezi cele mai scurte cuvinte acceptate.
 - Undo / Redo, salvare si incarcare in format JSON, exemple gata facute (meniul Exemple).
-- **NrAuto** (meniul NrAuto): scrii un numar de inmatriculare si vezi in timp real in ce stare este automatul; butonul "Arata automatul" deschide simulatorul pe acelasi cuvant.
+- **NrAuto** (meniul NrAuto): scrii un numar (codul de judet trebuie sa fie unul real) de inmatriculare si vezi in timp real in ce stare este automatul; butonul "Arata automatul" deschide simulatorul pe acelasi cuvant.
 
 ## Structura
 

@@ -13,7 +13,7 @@ using Dfa.Core.Simulation;
 public sealed partial class NrAutoViewModel : ObservableObject
 {
     private readonly INavigationService _navigation;
-    private readonly DfaDocument _document = ExampleCatalog.Load("license-plate");
+    private readonly DfaDocument _document = ExampleCatalog.Load("license-plate-counties");
     private DfaRun _run;
     private string _text = "";
 

@@ -54,7 +54,7 @@ public static class DfaCanvasSvg
         var edges = dfa.Edges;
         foreach (var edge in edges)
         {
-            root.Add(Edge(CanvasGeometry.ShapeOf(edge, edges, dfa.States, Center), SymbolList.Format(edge.Symbols)));
+            root.Add(Edge(CanvasGeometry.ShapeOf(edge, edges, dfa.States, Center), SymbolList.Label(edge.Symbols)));
         }
 
         foreach (var state in dfa.States)
