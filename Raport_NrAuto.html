@@ -25,7 +25,7 @@ svg { width: 100%; height:auto; border: 1px solid #ccc; margin: 6px 0; }
 
 <h2>1. Ce am ales</h2>
 <p>Dintre cele trei aplicatii propuse am facut doar prima, A1, validatorul de numere de inmatriculare. Este cea recomandata in enunt si arata bine ideea ca starea e singura memorie a automatului: ca sa stie cate litere sau cifre mai are de citit, automatul numara, iar numaratul se face prin stari.</p>
-<p>Automatul a fost desenat in editorul nostru si e salvat in <span class="mono">src/Dfa.Core/Examples/license-plate.dfa.json</span>. Ecranul dedicat se numeste NrAuto (meniul NrAuto din aplicatie) si foloseste varianta cu codurile reale de judet (<span class="mono">license-plate-counties.dfa.json</span>, 27 de stari, bonusul din enunt): un camp de text care se face verde sau rosu pe masura ce scrii, cu mesajul de tipul &bdquo;Format incomplet: se asteapta 3 litere&rdquo;. Mesajul vine direct din descrierea starii curente, nu din cod scris separat. Butonul &bdquo;Arata automatul&rdquo; deschide simulatorul cu ce ai scris deja in camp.</p>
+<p>Automatul a fost desenat in editorul nostru si e salvat in <span class="mono">src/Dfa.Core/Examples/license-plate.dfa.json</span>. Ecranul dedicat se numeste NrAuto (meniul NrAuto din aplicatie) si foloseste exact acest automat: un camp de text care se face verde sau rosu pe masura ce scrii, cu mesajul de tipul &bdquo;Format incomplet: se asteapta 3 litere&rdquo;. Mesajul vine direct din descrierea starii curente, nu din cod scris separat. Butonul &bdquo;Arata automatul&rdquo; deschide simulatorul cu ce ai scris deja in camp.</p>
 
 <h2>2. Formatul si alfabetul</h2>
 <p>Am implementat formatul simplificat din enunt: cod de judet, spatiu, cifre, spatiu, trei litere.</p>
@@ -128,7 +128,7 @@ svg { width: 100%; height:auto; border: 1px solid #ccc; margin: 6px 0; }
 
 <h2>8. Ce nu merge perfect</h2>
 <ul>
-<li>Automatul simplu din <span class="mono">license-plate.dfa.json</span> verifica doar forma: doar B poate sta singura, dar orice pereche de litere este acceptata ca judet (<span class="mono">XY 12 ABC</span> trece). Lista reala de judete o verifica varianta din ecranul NrAuto, care are mai multe stari si nu incape intr-un desen la fel de simplu.</li>
+<li>Automatul simplu din <span class="mono">license-plate.dfa.json</span> verifica doar forma: doar B poate sta singura, dar orice pereche de litere este acceptata ca judet (<span class="mono">XY 12 ABC</span> trece). Ca bonus am facut si varianta cu lista reala de judete, <span class="mono">license-plate-counties.dfa.json</span> (27 de stari), disponibila in meniul Exemple, dar neconectata la ecranul NrAuto si nedesenata aici.</li>
 <li>Nu verificam sufixele speciale (numere temporare, diplomatice etc.).</li>
 <li>Aplicatiile A2 si A3 nu sunt facute.</li>
 </ul>
