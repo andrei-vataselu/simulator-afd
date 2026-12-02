@@ -40,5 +40,5 @@ Raportul de acoperire (cobertura) apare in `tests/Dfa.Tests/TestResults/`. Acope
 | Student | Partea realizata |
 |---|---|
 | Andrei Vataselu | Nucleul `Dfa.Core`: modelul automatului, simularea pas cu pas, validarea, generarea cuvintelor, serializarea JSON; testele pentru Core si masurarea acoperirii. |
-| Stanciu Iustin-Mihai | Editorul din `Dfa.App`: panza cu stari si tranzitii, tabelul de tranzitii, Undo / Redo, fereastra principala si temele. |
+| Stanciu Iustin-Mihai | Editorul din `Dfa.App`: panza cu stari si tranzitii, tabelul de tranzitii, Undo / Redo, fereastra principala si temele; exemplele predefinite din meniul Exemple. |
 | Sincaru Nicola-Diana | Aplicatia reala NrAuto (automatul pentru numere de inmatriculare, exemplele JSON si cuvintele de test), simulatorul din interfata si raportul. |
