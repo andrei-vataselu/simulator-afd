@@ -1,0 +1,66 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:Dfa.App.Views.Simulator"
+             xmlns:controls="using:Dfa.App.Controls"
+             x:Class="Dfa.App.Views.Simulator.SimulatorPanel"
+             x:DataType="vm:SimulatorViewModel"
+             x:CompileBindings="True">
+
+    <StackPanel Spacing="{DynamicResource Gap.Group}">
+        <Grid ColumnDefinitions="*,Auto" ColumnSpacing="{DynamicResource Gap.Related}">
+            <!-- empty = ε, shows the text "ε" when empty. -->
+            <TextBox Classes="mono" Text="{Binding Input}" PlaceholderText="ε" AutomationProperties.Name="Cuvant">
+                <TextBox.KeyBindings>
+                    <KeyBinding Gesture="Enter" Command="{Binding StartSimulationCommand}" />
+                </TextBox.KeyBindings>
+            </TextBox>
+            <Button Grid.Column="1" Classes="primary" Content="Porneste" Command="{Binding StartSimulationCommand}" />
+        </Grid>
+
+        <ScrollViewer HorizontalScrollBarVisibility="Auto" VerticalScrollBarVisibility="Disabled"
+                      IsVisible="{Binding IsRunning}">
+            <controls:InputTape Text="{Binding TapeText}"
+                                CursorPosition="{Binding CursorPosition}"
+                                ErrorPosition="{Binding ErrorPosition}" />
+        </ScrollViewer>
+
+        <WrapPanel>
+            <Button Margin="{DynamicResource Margin.WrapGap}" Content="Pas inainte" Command="{Binding StepForwardCommand}" />
+            <Button Margin="{DynamicResource Margin.WrapGap}" Content="Pas inapoi" Command="{Binding StepBackCommand}" />
+            <Button Margin="{DynamicResource Margin.WrapGap}" Content="Pana la final" Command="{Binding RunToEndCommand}" />
+            <!-- Play / Pause. -->
+            <Button Margin="{DynamicResource Margin.WrapGap}" Command="{Binding PlayPauseCommand}">
+                <Panel>
+                    <TextBlock Text="Play" IsVisible="{Binding !IsPlaying}" />
+                    <TextBlock Text="Pauza" IsVisible="{Binding IsPlaying}" />
+                </Panel>
+            </Button>
+            <Button Margin="{DynamicResource Margin.WrapGap}" Classes="ghost" Content="Reset" Command="{Binding ResetCommand}" />
+        </WrapPanel>
+
+        <!-- the delay between steps (100–2000 ms) bound to the timer's Interval, labeled with its value. -->
+        <Grid ColumnDefinitions="Auto,*,Auto" ColumnSpacing="{DynamicResource Gap.Group}">
+            <TextBlock Classes="muted small" Text="Pauza intre pasi" VerticalAlignment="Center" />
+            <Slider Grid.Column="1" Minimum="100" Maximum="2000" Value="{Binding Interval}"
+                    AutomationProperties.Name="Pauza intre pasi" VerticalAlignment="Center" />
+            <TextBlock Grid.Column="2" Classes="mono small" Text="{Binding Interval, StringFormat='{}{0:0} ms'}"
+                       VerticalAlignment="Center" />
+        </Grid>
+
+        <!-- the "Guess" mode; click on the drawing the state the automaton goes to. -->
+        <CheckBox Content="Ghiceste" IsChecked="{Binding IsGuessMode}" />
+        <TextBlock Text="{Binding GuessMessage}" TextWrapping="Wrap"
+                   IsVisible="{Binding GuessMessage, Converter={x:Static ObjectConverters.IsNotNull}}" />
+        <TextBlock Classes="strong" Text="{Binding Score}"
+                   IsVisible="{Binding Score, Converter={x:Static ObjectConverters.IsNotNull}}" />
+
+        <!-- the verdict, in a status box. -->
+        <controls:VerdictLine IsVisible="{Binding IsRunning}" Text="{Binding Explanation}"
+                              IsAccepted="{Binding IsAccepted}" IsRejected="{Binding IsRejected}" />
+
+        <vm:ExecutionTable IsVisible="{Binding IsRunning}" />
+
+        <TextBlock Classes="muted" Text="{Binding Message}" TextWrapping="Wrap"
+                   IsVisible="{Binding Message, Converter={x:Static ObjectConverters.IsNotNull}}" />
+    </StackPanel>
+</UserControl>

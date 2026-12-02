@@ -1,0 +1,297 @@
+<!--
+  Design tokens for NrAuto, theme "Stone and Petrol".
+
+  Two layers:
+    1. Primitives (Color.*, Space.*): raw values; referenced only inside this file.
+    2. Semantic tokens (Brush.*, Font.*, FontSize.*, Gap.*, Padding.*, Size.*, Radius.*, Stroke.*, Duration.*):
+       the only keys views and controls may use, via {DynamicResource} / {StaticResource} or ThemeBrush.Find.
+
+  The keys (Brush.StateCurrent, Brush.Accepted, ...) stay in Themes/Styles.axaml, which merges this file
+  and aliases those keys to the same primitives. Control styles live in Themes/Controls.axaml.
+-->
+<ResourceDictionary xmlns="https://github.com/avaloniaui"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:sys="clr-namespace:System;assembly=System.Runtime">
+
+  <!-- ===================== 1. Primitives ===================== -->
+
+  <!-- Stone (light): neutral grays; ink is near black. -->
+  <Color x:Key="Color.Stone.50">#FFFFFF</Color>
+  <Color x:Key="Color.Stone.100">#F7F7F8</Color>
+  <Color x:Key="Color.Stone.200">#EEEFF1</Color>
+  <Color x:Key="Color.Stone.300">#E1E3E7</Color>
+  <Color x:Key="Color.Stone.400">#CFD2D8</Color>
+  <Color x:Key="Color.Stone.600">#7B818B</Color>
+  <Color x:Key="Color.Stone.700">#60666F</Color>
+  <Color x:Key="Color.Stone.800">#474C54</Color>
+  <Color x:Key="Color.Ink.900">#15181C</Color>
+
+  <!-- Coal (dark): charcoal surfaces; ink is chalk. -->
+  <Color x:Key="Color.Coal.950">#111315</Color>
+  <Color x:Key="Color.Coal.900">#17191C</Color>
+  <Color x:Key="Color.Coal.850">#1E2125</Color>
+  <Color x:Key="Color.Coal.800">#272B31</Color>
+  <Color x:Key="Color.Coal.750">#323841</Color>
+  <Color x:Key="Color.Coal.500">#6B7480</Color>
+  <Color x:Key="Color.Chalk.500">#8C949E</Color>
+  <Color x:Key="Color.Chalk.400">#B1B8C0</Color>
+  <Color x:Key="Color.Chalk.100">#EBEEF1</Color>
+
+  <!-- Petrol / sky: the accent ramp (also feeds the Fluent accent). -->
+  <Color x:Key="Color.Petrol.800">#123A58</Color>
+  <Color x:Key="Color.Petrol.700">#184B72</Color>
+  <Color x:Key="Color.Petrol.650">#1B5580</Color>
+  <Color x:Key="Color.Petrol.600">#1F5F8B</Color>
+  <Color x:Key="Color.Petrol.500">#3A7FAD</Color>
+  <Color x:Key="Color.Petrol.400">#6FA5CC</Color>
+  <Color x:Key="Color.Sky.300">#6FB1DE</Color>
+  <Color x:Key="Color.Sky.200">#A0CDEB</Color>
+
+  <!-- Status hues. -->
+  <Color x:Key="Color.Olive.600">#15803D</Color>
+  <Color x:Key="Color.Olive.300">#86EFAC</Color>
+  <Color x:Key="Color.Sage.100">#DCFCE7</Color>
+  <Color x:Key="Color.Sage.900">#12301F</Color>
+  <Color x:Key="Color.Ochre.600">#A16207</Color>
+  <Color x:Key="Color.Ochre.300">#FACC15</Color>
+  <Color x:Key="Color.Oxblood.600">#BE123C</Color>
+  <Color x:Key="Color.Oxblood.300">#FDA4AF</Color>
+  <Color x:Key="Color.Blush.100">#FFE4E6</Color>
+  <Color x:Key="Color.Blush.900">#3B1822</Color>
+  <Color x:Key="Color.Rose.100">#FEE2E2</Color>
+  <Color x:Key="Color.Wine.900">#3B1822</Color>
+
+  <!-- Spacing scale (4-pt, compact). -->
+  <sys:Double x:Key="Space.1">4</sys:Double>
+  <sys:Double x:Key="Space.1_5">6</sys:Double>
+  <sys:Double x:Key="Space.2">8</sys:Double>
+  <sys:Double x:Key="Space.3">12</sys:Double>
+  <sys:Double x:Key="Space.4">16</sys:Double>
+  <sys:Double x:Key="Space.6">24</sys:Double>
+
+  <!-- ===================== 2. Semantic tokens ===================== -->
+
+  <!-- Color: theme-aware brushes. -->
+  <ResourceDictionary.ThemeDictionaries>
+    <ResourceDictionary x:Key="Light">
+      <SolidColorBrush x:Key="Brush.Bg" Color="{StaticResource Color.Stone.200}" />
+      <SolidColorBrush x:Key="Brush.Surface" Color="{StaticResource Color.Stone.100}" />
+      <SolidColorBrush x:Key="Brush.SurfaceRaised" Color="{StaticResource Color.Stone.50}" />
+      <SolidColorBrush x:Key="Brush.Border" Color="{StaticResource Color.Stone.400}" />
+      <SolidColorBrush x:Key="Brush.BorderStrong" Color="{StaticResource Color.Stone.600}" />
+      <SolidColorBrush x:Key="Brush.Text" Color="{StaticResource Color.Ink.900}" />
+      <SolidColorBrush x:Key="Brush.TextMuted" Color="{StaticResource Color.Stone.800}" />
+      <SolidColorBrush x:Key="Brush.TextSubtle" Color="{StaticResource Color.Stone.700}" />
+      <SolidColorBrush x:Key="Brush.Accent" Color="{StaticResource Color.Petrol.600}" />
+      <SolidColorBrush x:Key="Brush.AccentHover" Color="{StaticResource Color.Petrol.700}" />
+      <SolidColorBrush x:Key="Brush.AccentContrast" Color="{StaticResource Color.Stone.50}" />
+      <SolidColorBrush x:Key="Brush.AccentSoft" Color="{StaticResource Color.Stone.300}" />
+      <SolidColorBrush x:Key="Brush.Success" Color="{StaticResource Color.Olive.600}" />
+      <SolidColorBrush x:Key="Brush.SuccessSoft" Color="{StaticResource Color.Sage.100}" />
+      <SolidColorBrush x:Key="Brush.Warning" Color="{StaticResource Color.Ochre.600}" />
+      <SolidColorBrush x:Key="Brush.Danger" Color="{StaticResource Color.Oxblood.600}" />
+      <SolidColorBrush x:Key="Brush.DangerSoft" Color="{StaticResource Color.Blush.100}" />
+      <SolidColorBrush x:Key="Brush.OnDanger" Color="{StaticResource Color.Stone.50}" />
+      <SolidColorBrush x:Key="Brush.Info" Color="{StaticResource Color.Petrol.600}" />
+      <SolidColorBrush x:Key="Brush.MissingFill" Color="{StaticResource Color.Rose.100}" />
+      <SolidColorBrush x:Key="Brush.FocusRing" Color="{StaticResource Color.Petrol.600}" />
+      <SolidColorBrush x:Key="Brush.CanvasDot" Color="{StaticResource Color.Stone.400}" />
+      <!-- The canvas: Surface with a 1 px line grid every 18 px (Size.CanvasDotGap), tiled. -->
+      <DrawingBrush x:Key="Brush.CanvasPaper" TileMode="Tile" Stretch="None"
+                    SourceRect="0,0,18,18" DestinationRect="0,0,18,18">
+        <DrawingBrush.Drawing>
+          <DrawingGroup>
+            <GeometryDrawing Geometry="M0,0 H18 V18 H0 Z">
+              <GeometryDrawing.Brush>
+                <SolidColorBrush Color="{StaticResource Color.Stone.100}" />
+              </GeometryDrawing.Brush>
+            </GeometryDrawing>
+            <GeometryDrawing Geometry="M0.5,0 V18 M0,0.5 H18"><GeometryDrawing.Pen><Pen Brush="#E6E8EC" Thickness="1" /></GeometryDrawing.Pen></GeometryDrawing>
+          </DrawingGroup>
+        </DrawingBrush.Drawing>
+      </DrawingBrush>
+      <!-- Fluent bridge (light). -->
+      <SolidColorBrush x:Key="SystemControlFocusVisualPrimaryBrush" Color="{StaticResource Color.Petrol.600}" />
+      <SolidColorBrush x:Key="SystemControlFocusVisualSecondaryBrush" Color="{StaticResource Color.Stone.50}" />
+      <SolidColorBrush x:Key="MenuFlyoutPresenterBackground" Color="{StaticResource Color.Stone.50}" />
+      <SolidColorBrush x:Key="MenuFlyoutPresenterBorderBrush" Color="{StaticResource Color.Stone.400}" />
+      <SolidColorBrush x:Key="MenuFlyoutItemBackgroundPointerOver" Color="{StaticResource Color.Stone.300}" />
+      <SolidColorBrush x:Key="FlyoutPresenterBackground" Color="{StaticResource Color.Stone.50}" />
+      <SolidColorBrush x:Key="ToolTipBackground" Color="{StaticResource Color.Stone.50}" />
+      <SolidColorBrush x:Key="ToolTipForeground" Color="{StaticResource Color.Ink.900}" />
+      <SolidColorBrush x:Key="ToolTipBorderBrush" Color="{StaticResource Color.Stone.400}" />
+      <SolidColorBrush x:Key="SystemControlHighlightListAccentLowBrush" Color="{StaticResource Color.Stone.300}" />
+      <Color x:Key="TextControlSelectionHighlightColor">#1F5F8B</Color>
+      <SolidColorBrush x:Key="SliderThumbBackground" Color="{StaticResource Color.Petrol.600}" />
+      <SolidColorBrush x:Key="SliderThumbBackgroundPointerOver" Color="{StaticResource Color.Petrol.600}" />
+      <SolidColorBrush x:Key="SliderThumbBackgroundPressed" Color="{StaticResource Color.Petrol.600}" />
+      <SolidColorBrush x:Key="SliderTrackValueFill" Color="{StaticResource Color.Petrol.600}" />
+      <SolidColorBrush x:Key="SliderTrackValueFillPointerOver" Color="{StaticResource Color.Petrol.600}" />
+      <SolidColorBrush x:Key="SliderTrackValueFillPressed" Color="{StaticResource Color.Petrol.600}" />
+      <SolidColorBrush x:Key="SliderTrackFill" Color="{StaticResource Color.Stone.400}" />
+      <SolidColorBrush x:Key="SliderTrackFillPointerOver" Color="{StaticResource Color.Stone.400}" />
+      <SolidColorBrush x:Key="SliderTrackFillPressed" Color="{StaticResource Color.Stone.400}" />
+    </ResourceDictionary>
+    <ResourceDictionary x:Key="Dark">
+      <SolidColorBrush x:Key="Brush.Bg" Color="{StaticResource Color.Coal.950}" />
+      <SolidColorBrush x:Key="Brush.Surface" Color="{StaticResource Color.Coal.900}" />
+      <SolidColorBrush x:Key="Brush.SurfaceRaised" Color="{StaticResource Color.Coal.850}" />
+      <SolidColorBrush x:Key="Brush.Border" Color="{StaticResource Color.Coal.750}" />
+      <SolidColorBrush x:Key="Brush.BorderStrong" Color="{StaticResource Color.Coal.500}" />
+      <SolidColorBrush x:Key="Brush.Text" Color="{StaticResource Color.Chalk.100}" />
+      <SolidColorBrush x:Key="Brush.TextMuted" Color="{StaticResource Color.Chalk.400}" />
+      <SolidColorBrush x:Key="Brush.TextSubtle" Color="{StaticResource Color.Chalk.500}" />
+      <SolidColorBrush x:Key="Brush.Accent" Color="{StaticResource Color.Sky.300}" />
+      <SolidColorBrush x:Key="Brush.AccentHover" Color="{StaticResource Color.Sky.200}" />
+      <SolidColorBrush x:Key="Brush.AccentContrast" Color="{StaticResource Color.Coal.950}" />
+      <SolidColorBrush x:Key="Brush.AccentSoft" Color="{StaticResource Color.Coal.800}" />
+      <SolidColorBrush x:Key="Brush.Success" Color="{StaticResource Color.Olive.300}" />
+      <SolidColorBrush x:Key="Brush.SuccessSoft" Color="{StaticResource Color.Sage.900}" />
+      <SolidColorBrush x:Key="Brush.Warning" Color="{StaticResource Color.Ochre.300}" />
+      <SolidColorBrush x:Key="Brush.Danger" Color="{StaticResource Color.Oxblood.300}" />
+      <SolidColorBrush x:Key="Brush.DangerSoft" Color="{StaticResource Color.Blush.900}" />
+      <SolidColorBrush x:Key="Brush.OnDanger" Color="{StaticResource Color.Coal.950}" />
+      <SolidColorBrush x:Key="Brush.Info" Color="{StaticResource Color.Sky.300}" />
+      <SolidColorBrush x:Key="Brush.MissingFill" Color="{StaticResource Color.Wine.900}" />
+      <SolidColorBrush x:Key="Brush.FocusRing" Color="{StaticResource Color.Sky.300}" />
+      <SolidColorBrush x:Key="Brush.CanvasDot" Color="{StaticResource Color.Coal.750}" />
+      <DrawingBrush x:Key="Brush.CanvasPaper" TileMode="Tile" Stretch="None"
+                    SourceRect="0,0,18,18" DestinationRect="0,0,18,18">
+        <DrawingBrush.Drawing>
+          <DrawingGroup>
+            <GeometryDrawing Geometry="M0,0 H18 V18 H0 Z">
+              <GeometryDrawing.Brush>
+                <SolidColorBrush Color="{StaticResource Color.Coal.900}" />
+              </GeometryDrawing.Brush>
+            </GeometryDrawing>
+            <GeometryDrawing Geometry="M0.5,0 V18 M0,0.5 H18"><GeometryDrawing.Pen><Pen Brush="#1D2126" Thickness="1" /></GeometryDrawing.Pen></GeometryDrawing>
+          </DrawingGroup>
+        </DrawingBrush.Drawing>
+      </DrawingBrush>
+      <!-- Fluent bridge (dark). -->
+      <SolidColorBrush x:Key="SystemControlFocusVisualPrimaryBrush" Color="{StaticResource Color.Sky.300}" />
+      <SolidColorBrush x:Key="SystemControlFocusVisualSecondaryBrush" Color="{StaticResource Color.Coal.950}" />
+      <SolidColorBrush x:Key="MenuFlyoutPresenterBackground" Color="{StaticResource Color.Coal.850}" />
+      <SolidColorBrush x:Key="MenuFlyoutPresenterBorderBrush" Color="{StaticResource Color.Coal.750}" />
+      <SolidColorBrush x:Key="MenuFlyoutItemBackgroundPointerOver" Color="{StaticResource Color.Coal.800}" />
+      <SolidColorBrush x:Key="FlyoutPresenterBackground" Color="{StaticResource Color.Coal.850}" />
+      <SolidColorBrush x:Key="ToolTipBackground" Color="{StaticResource Color.Coal.850}" />
+      <SolidColorBrush x:Key="ToolTipForeground" Color="{StaticResource Color.Chalk.100}" />
+      <SolidColorBrush x:Key="ToolTipBorderBrush" Color="{StaticResource Color.Coal.750}" />
+      <SolidColorBrush x:Key="SystemControlHighlightListAccentLowBrush" Color="{StaticResource Color.Coal.800}" />
+      <Color x:Key="TextControlSelectionHighlightColor">#6FB1DE</Color>
+      <SolidColorBrush x:Key="SliderThumbBackground" Color="{StaticResource Color.Sky.300}" />
+      <SolidColorBrush x:Key="SliderThumbBackgroundPointerOver" Color="{StaticResource Color.Sky.300}" />
+      <SolidColorBrush x:Key="SliderThumbBackgroundPressed" Color="{StaticResource Color.Sky.300}" />
+      <SolidColorBrush x:Key="SliderTrackValueFill" Color="{StaticResource Color.Sky.300}" />
+      <SolidColorBrush x:Key="SliderTrackValueFillPointerOver" Color="{StaticResource Color.Sky.300}" />
+      <SolidColorBrush x:Key="SliderTrackValueFillPressed" Color="{StaticResource Color.Sky.300}" />
+      <SolidColorBrush x:Key="SliderTrackFill" Color="{StaticResource Color.Coal.750}" />
+      <SolidColorBrush x:Key="SliderTrackFillPointerOver" Color="{StaticResource Color.Coal.750}" />
+      <SolidColorBrush x:Key="SliderTrackFillPressed" Color="{StaticResource Color.Coal.750}" />
+    </ResourceDictionary>
+  </ResourceDictionary.ThemeDictionaries>
+
+  <!-- Fluent bridge: replace the OS accent with the petrol / sky ramp (never show the system accent). -->
+  <Color x:Key="SystemAccentColor">#1F5F8B</Color>
+  <Color x:Key="SystemAccentColorDark1">#1B5580</Color>
+  <Color x:Key="SystemAccentColorDark2">#184B72</Color>
+  <Color x:Key="SystemAccentColorDark3">#123A58</Color>
+  <Color x:Key="SystemAccentColorLight1">#3A7FAD</Color>
+  <Color x:Key="SystemAccentColorLight2">#6FA5CC</Color>
+  <Color x:Key="SystemAccentColorLight3">#6FB1DE</Color>
+
+  <!-- Typography. Inter is registered by .WithInterFont(); Fraunces and IBM Plex Mono are bundled under Assets/Fonts
+       (added in the migration step; until then the system fallbacks after the comma apply). -->
+  <FontFamily x:Key="Font.Body">fonts:Inter#Inter, Segoe UI, sans-serif</FontFamily>
+  <FontFamily x:Key="Font.Display">fonts:Inter#Inter, Segoe UI, sans-serif</FontFamily>
+  <FontFamily x:Key="Font.Mono">avares://Dfa.App/Assets/Fonts#IBM Plex Mono, Consolas, monospace</FontFamily>
+  <!-- Fluent bridge: Fluent controls read these instead of the window font. -->
+  <FontFamily x:Key="ContentControlThemeFontFamily">fonts:Inter#Inter, Segoe UI, sans-serif</FontFamily>
+  <sys:Double x:Key="ControlContentThemeFontSize">13</sys:Double>
+  <sys:Double x:Key="TabItemHeaderFontSize">13</sys:Double>
+
+  <sys:Double x:Key="FontSize.Caption">11</sys:Double>
+  <sys:Double x:Key="FontSize.Small">12</sys:Double>
+  <sys:Double x:Key="FontSize.Body">13</sys:Double>
+  <sys:Double x:Key="FontSize.CanvasLabel">14</sys:Double>
+  <sys:Double x:Key="FontSize.Heading">15</sys:Double>
+  <sys:Double x:Key="FontSize.Title">16</sys:Double>
+  <sys:Double x:Key="FontSize.Symbol">16</sys:Double>
+  <sys:Double x:Key="FontSize.Verdict">20</sys:Double>
+  <sys:Double x:Key="FontSize.Plate">28</sys:Double>
+
+  <FontWeight x:Key="Weight.Regular">Normal</FontWeight>
+  <FontWeight x:Key="Weight.Medium">Medium</FontWeight>
+  <FontWeight x:Key="Weight.SemiBold">SemiBold</FontWeight>
+  <FontWeight x:Key="Weight.Bold">Bold</FontWeight>
+
+  <!-- Spacing (semantic). Doubles for Spacing / ColumnSpacing, Thickness for Margin / Padding. -->
+  <StaticResource x:Key="Gap.Inline" ResourceKey="Space.1" />
+  <StaticResource x:Key="Gap.Related" ResourceKey="Space.1_5" />
+  <StaticResource x:Key="Gap.Group" ResourceKey="Space.2" />
+  <StaticResource x:Key="Gap.Section" ResourceKey="Space.3" />
+  <StaticResource x:Key="Gap.EmptyState" ResourceKey="Space.6" />
+
+  <Thickness x:Key="Padding.Panel">8</Thickness>
+  <Thickness x:Key="Padding.Window">16</Thickness>
+  <Thickness x:Key="Padding.Control">10,0</Thickness>
+  <Thickness x:Key="Padding.Tab">10,6</Thickness>
+  <Thickness x:Key="Padding.Cell">6,3</Thickness>
+  <Thickness x:Key="Padding.StatusBar">10,4</Thickness>
+  <Thickness x:Key="Padding.Chip">8,2,4,2</Thickness>
+  <Thickness x:Key="Padding.Verdict">8</Thickness>
+  <Thickness x:Key="Margin.RowGap">0,0,0,4</Thickness>
+  <Thickness x:Key="Margin.WrapGap">0,0,4,4</Thickness>
+  <Thickness x:Key="Margin.SectionTop">0,12,0,0</Thickness>
+  <Thickness x:Key="Margin.SectionBottom">0,0,0,12</Thickness>
+  <Thickness x:Key="Padding.Input">8,4</Thickness>
+  <Thickness x:Key="Margin.MarkGap">0,0,6,0</Thickness>
+  <Thickness x:Key="Margin.Separator">6,0</Thickness>
+  <Thickness x:Key="Padding.Kbd">5,0</Thickness>
+
+  <!-- Border thicknesses (Stroke.* as Thickness, for BorderThickness). -->
+  <Thickness x:Key="Thickness.Hairline">1</Thickness>
+  <Thickness x:Key="Thickness.Emphasis">2</Thickness>
+  <Thickness x:Key="Thickness.LastEdge">3</Thickness>
+  <Thickness x:Key="Thickness.Top">0,1,0,0</Thickness>
+  <Thickness x:Key="Thickness.Bottom">0,0,0,1</Thickness>
+  <Thickness x:Key="Thickness.Right">0,0,1,0</Thickness>
+  <Thickness x:Key="Thickness.CellLines">0,0,1,1</Thickness>
+  <Thickness x:Key="Thickness.CurrentBar">3,0,0,0</Thickness>
+  <Thickness x:Key="Thickness.Kbd">1,1,1,2</Thickness>
+
+  <!-- Sizes. -->
+  <sys:Double x:Key="Size.Control">28</sys:Double>
+  <sys:Double x:Key="Size.Icon">16</sys:Double>
+  <sys:Double x:Key="Size.CheckBox">16</sys:Double>
+  <sys:Double x:Key="Size.ChipButton">18</sys:Double>
+  <sys:Double x:Key="Size.TapeCell">32</sys:Double>
+  <GridLength x:Key="Size.SidePanel">380</GridLength>
+  <sys:Double x:Key="Size.Splitter">6</sys:Double>
+  <sys:Double x:Key="Size.CanvasDotGap">18</sys:Double>
+  <sys:Double x:Key="Size.DeltaCell">64</sys:Double>
+  <sys:Double x:Key="Size.Separator">18</sys:Double>
+  <sys:Double x:Key="Size.GhostState">56</sys:Double> <!-- 2 × the state radius 28 -->
+  <sys:Double x:Key="Size.GripDot">3</sys:Double>
+  <sys:Double x:Key="Size.CaptionButton">46</sys:Double>
+  <sys:Double x:Key="Size.CaptionIcon">10</sys:Double>
+  <sys:Double x:Key="Size.TitleBar">36</sys:Double>
+
+  <!-- Radius. -->
+  <CornerRadius x:Key="Radius.Small">6</CornerRadius>
+  <CornerRadius x:Key="Radius.Control">8</CornerRadius>
+  <CornerRadius x:Key="Radius.Panel">12</CornerRadius>
+
+  <!-- Stroke widths (canvas values are §5). -->
+  <sys:Double x:Key="Stroke.Hairline">1</sys:Double>
+  <sys:Double x:Key="Stroke.Edge">1.5</sys:Double>
+  <sys:Double x:Key="Stroke.Emphasis">2</sys:Double>
+  <sys:Double x:Key="Stroke.LastEdge">3</sys:Double>
+  <sys:Double x:Key="Stroke.Highlight">4</sys:Double>
+
+  <!-- Motion. No elevation tokens: the theme uses no shadows. -->
+  <sys:TimeSpan x:Key="Duration.Fast">0:0:0.14</sys:TimeSpan>
+  <sys:TimeSpan x:Key="Duration.Base">0:0:0.2</sys:TimeSpan>
+  <SplineEasing x:Key="Easing.Standard" X1="0.3" Y1="0" X2="0.2" Y2="1" />
+</ResourceDictionary>

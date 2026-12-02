@@ -1,0 +1,33 @@
+<!--
+  The shared colors from, for the light and the dark theme.
+  Their values alias the design tokens:
+  StateCurrent / EdgeLast / TapeCursor = Accent, Accepted = Success, Rejected = Danger,
+  MissingCell = MissingFill, TapeRead = TextMuted.
+-->
+<ResourceDictionary xmlns="https://github.com/avaloniaui"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+  <ResourceDictionary.MergedDictionaries>
+    <ResourceInclude Source="avares://Dfa.App/Themes/Tokens.axaml" />
+  </ResourceDictionary.MergedDictionaries>
+
+  <ResourceDictionary.ThemeDictionaries>
+    <ResourceDictionary x:Key="Light">
+      <SolidColorBrush x:Key="Brush.StateCurrent" Color="{StaticResource Color.Petrol.600}" />
+      <SolidColorBrush x:Key="Brush.Accepted" Color="{StaticResource Color.Olive.600}" />
+      <SolidColorBrush x:Key="Brush.Rejected" Color="{StaticResource Color.Oxblood.600}" />
+      <SolidColorBrush x:Key="Brush.EdgeLast" Color="{StaticResource Color.Petrol.600}" />
+      <SolidColorBrush x:Key="Brush.MissingCell" Color="{StaticResource Color.Rose.100}" />
+      <SolidColorBrush x:Key="Brush.TapeRead" Color="{StaticResource Color.Stone.800}" />
+      <SolidColorBrush x:Key="Brush.TapeCursor" Color="{StaticResource Color.Petrol.600}" />
+    </ResourceDictionary>
+    <ResourceDictionary x:Key="Dark">
+      <SolidColorBrush x:Key="Brush.StateCurrent" Color="{StaticResource Color.Sky.300}" />
+      <SolidColorBrush x:Key="Brush.Accepted" Color="{StaticResource Color.Olive.300}" />
+      <SolidColorBrush x:Key="Brush.Rejected" Color="{StaticResource Color.Oxblood.300}" />
+      <SolidColorBrush x:Key="Brush.EdgeLast" Color="{StaticResource Color.Sky.300}" />
+      <SolidColorBrush x:Key="Brush.MissingCell" Color="{StaticResource Color.Wine.900}" />
+      <SolidColorBrush x:Key="Brush.TapeRead" Color="{StaticResource Color.Chalk.400}" />
+      <SolidColorBrush x:Key="Brush.TapeCursor" Color="{StaticResource Color.Sky.300}" />
+    </ResourceDictionary>
+  </ResourceDictionary.ThemeDictionaries>
+</ResourceDictionary>

@@ -1,0 +1,71 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:Dfa.App.Views.Simulator"
+             xmlns:i="using:Avalonia.Xaml.Interactivity"
+             xmlns:ia="using:Avalonia.Xaml.Interactions.Core"
+             x:Class="Dfa.App.Views.Simulator.BatchTestPanel"
+             x:DataType="vm:BatchTestViewModel"
+             x:CompileBindings="True">
+
+    <!-- word + "expected accepted" check, Run tests, OK / NU on every row, the summary. -->
+    <DockPanel>
+        <StackPanel DockPanel.Dock="Bottom" Spacing="{DynamicResource Gap.Group}" Margin="{DynamicResource Margin.SectionTop}">
+            <WrapPanel>
+                <Button Margin="{DynamicResource Margin.WrapGap}" Content="Adauga" Command="{Binding AddCommand}" />
+                <Button Margin="{DynamicResource Margin.WrapGap}" Classes="primary" Content="Ruleaza testele"
+                        Command="{Binding RunTestsCommand}" />
+            </WrapPanel>
+            <TextBlock Classes="small" Text="{Binding Summary}"
+                       IsVisible="{Binding Summary, Converter={x:Static ObjectConverters.IsNotNull}}" />
+            <!-- the shortest words the automaton accepts (ε = the empty word), shown, not added to the list. -->
+            <WrapPanel>
+                <Button Margin="{DynamicResource Margin.WrapGap}" Classes="ghost" Content="Cele mai scurte cuvinte acceptate"
+                        Command="{Binding GenerateWordsCommand}" />
+            </WrapPanel>
+            <SelectableTextBlock Classes="small" FontFamily="{DynamicResource Font.Mono}" TextWrapping="Wrap"
+                                 Text="{Binding AcceptedWords}" AutomationProperties.Name="Cele mai scurte cuvinte acceptate"
+                                 IsVisible="{Binding AcceptedWords, Converter={x:Static ObjectConverters.IsNotNull}}" />
+        </StackPanel>
+
+        <Border DockPanel.Dock="Top" Classes="table-header" Margin="{DynamicResource Margin.RowGap}">
+            <Grid ColumnDefinitions="*,Auto,24,Auto" ColumnSpacing="{DynamicResource Gap.Group}" Margin="{DynamicResource Padding.Cell}">
+                <TextBlock Grid.Column="0" Classes="th" Text="Cuvant" />
+                <TextBlock Grid.Column="1" Classes="th" Text="Rezultat asteptat" />
+            </Grid>
+        </Border>
+
+        <!-- Empty state: what the tab is for. -->
+        <TextBlock DockPanel.Dock="Top" Classes="muted" TextWrapping="Wrap" IsVisible="{Binding !Rows.Count}"
+                   Text="Adauga un cuvant, bifeaza daca trebuie acceptat, apoi apasa Ruleaza testele." />
+
+        <ScrollViewer>
+            <ItemsControl ItemsSource="{Binding Rows}">
+                <ItemsControl.ItemTemplate>
+                    <DataTemplate x:DataType="vm:BatchTestRow">
+                        <Border Classes="table-row" Padding="{DynamicResource Padding.Cell}" Background="Transparent">
+                            <!-- Double-click on a row opens the word in the simulator. -->
+                            <i:Interaction.Behaviors>
+                                <ia:EventTriggerBehavior EventName="DoubleTapped">
+                                    <ia:InvokeCommandAction
+                                        Command="{Binding $parent[UserControl].((vm:BatchTestViewModel)DataContext).OpenInSimulatorCommand}"
+                                        CommandParameter="{Binding}" />
+                                </ia:EventTriggerBehavior>
+                            </i:Interaction.Behaviors>
+                            <Grid ColumnDefinitions="*,Auto,24,Auto" ColumnSpacing="{DynamicResource Gap.Group}">
+                                <TextBox Grid.Column="0" Classes="mono" Text="{Binding Word}" PlaceholderText="ε"
+                                         AutomationProperties.Name="Cuvant" />
+                                <CheckBox Grid.Column="1" IsChecked="{Binding Expected}" HorizontalAlignment="Center"
+                                          AutomationProperties.Name="Rezultat asteptat: acceptat" />
+                                <TextBlock Grid.Column="2" Classes="mark ok" Text="OK" IsVisible="{Binding IsPassed}" />
+                                <TextBlock Grid.Column="2" Classes="mark no" Text="NU" IsVisible="{Binding IsFailed}" />
+                                <Button Grid.Column="3" Classes="ghost" Content="Sterge"
+                                        Command="{Binding $parent[UserControl].((vm:BatchTestViewModel)DataContext).RemoveCommand}"
+                                        CommandParameter="{Binding}" />
+                            </Grid>
+                        </Border>
+                    </DataTemplate>
+                </ItemsControl.ItemTemplate>
+            </ItemsControl>
+        </ScrollViewer>
+    </DockPanel>
+</UserControl>

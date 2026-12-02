@@ -1,0 +1,168 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:app="using:Dfa.App"
+        xmlns:chrome="using:Avalonia.Controls.Chrome"
+        xmlns:controls="using:Dfa.App.Controls"
+        xmlns:editor="using:Dfa.App.Views.Editor"
+        xmlns:examples="using:Dfa.Core.Examples"
+        xmlns:simulator="using:Dfa.App.Views.Simulator"
+        xmlns:i="using:Avalonia.Xaml.Interactivity"
+        xmlns:ia="using:Avalonia.Xaml.Interactions.Core"
+        xmlns:table="using:Dfa.App.Views.TransitionTable"
+        x:Class="Dfa.App.MainWindow"
+        x:DataType="app:MainViewModel"
+        x:CompileBindings="True"
+        Title="{Binding Title}"
+        Width="1100" Height="700" MinWidth="800" MinHeight="500"
+        ExtendClientAreaToDecorationsHint="True" WindowDecorations="BorderOnly">
+
+  <Window.KeyBindings>
+    <KeyBinding Gesture="Ctrl+N" Command="{Binding NewCommand}" />
+    <KeyBinding Gesture="Ctrl+O" Command="{Binding OpenCommand}" />
+    <KeyBinding Gesture="Ctrl+S" Command="{Binding SaveCommand}" />
+    <KeyBinding Gesture="Ctrl+Shift+S" Command="{Binding SaveAsCommand}" />
+    <KeyBinding Gesture="Ctrl+Z" Command="{Binding UndoCommand}" />
+    <KeyBinding Gesture="Ctrl+Y" Command="{Binding RedoCommand}" />
+  </Window.KeyBindings>
+
+  <!-- When maximized, the window reaches past the screen edge by OffScreenMargin; keep the content on screen. -->
+  <DockPanel Margin="{Binding $parent[Window].OffScreenMargin}">
+    <!-- The menu row: File, Examples, Edit, Apps, undo, redo and the trap-state button. It is also the
+         window's title bar (no system title bar): the empty middle drags the window, the right holds the caption buttons. -->
+    <Border DockPanel.Dock="Top" Classes="menubar">
+      <DockPanel>
+        <controls:CaptionButtons DockPanel.Dock="Right" />
+        <StackPanel DockPanel.Dock="Left" Orientation="Horizontal" Spacing="{DynamicResource Gap.Inline}">
+          <Menu>
+            <MenuItem Header="_Fisier">
+              <MenuItem Header="_Nou" InputGesture="Ctrl+N" Command="{Binding NewCommand}" />
+              <MenuItem Header="_Deschide…" InputGesture="Ctrl+O" Command="{Binding OpenCommand}" />
+              <MenuItem Header="_Salveaza" InputGesture="Ctrl+S" Command="{Binding SaveCommand}" />
+              <MenuItem Header="Salveaza _ca…" InputGesture="Ctrl+Shift+S" Command="{Binding SaveAsCommand}" />
+              <MenuItem Header="_Exporta ca PNG…" Command="{Binding ExportImageCommand}" CommandParameter="png" />
+              <MenuItem Header="Exporta ca S_VG…" Command="{Binding ExportImageCommand}" CommandParameter="svg" />
+              <Separator />
+              <!-- Settings: the color theme (follow the OS, light, dark), remembered between runs. -->
+              <MenuItem Header="Se_tari">
+                <MenuItem Header="_Tema">
+                  <MenuItem Header="Ca _sistemul" ToggleType="Radio" GroupName="Theme"
+                            IsChecked="{Binding Settings.IsSystemTheme, Mode=TwoWay}" />
+                  <MenuItem Header="_Luminoasa" ToggleType="Radio" GroupName="Theme"
+                            IsChecked="{Binding Settings.IsLightTheme, Mode=TwoWay}" />
+                  <MenuItem Header="_Intunecata" ToggleType="Radio" GroupName="Theme"
+                            IsChecked="{Binding Settings.IsDarkTheme, Mode=TwoWay}" />
+                </MenuItem>
+              </MenuItem>
+            </MenuItem>
+            <MenuItem Header="E_xemple" ItemsSource="{Binding Examples}">
+              <MenuItem.Styles>
+                <Style Selector="MenuItem > MenuItem" x:DataType="examples:ExampleInfo">
+                  <Setter Property="Header" Value="{Binding Title}" />
+                  <Setter Property="Command"
+                          Value="{Binding $parent[Window].((app:MainViewModel)DataContext).OpenExampleCommand}" />
+                  <Setter Property="CommandParameter" Value="{Binding}" />
+                </Style>
+              </MenuItem.Styles>
+            </MenuItem>
+            <MenuItem Header="_Editare">
+              <MenuItem Header="_Undo" InputGesture="Ctrl+Z" Command="{Binding UndoCommand}" />
+              <MenuItem Header="_Redo" InputGesture="Ctrl+Y" Command="{Binding RedoCommand}" />
+              <MenuItem Header="Completeaza cu stare-_capcana" Command="{Binding CompleteWithTrapCommand}" />
+            </MenuItem>
+            <MenuItem Header="_NrAuto" Command="{Binding ShowNrAutoCommand}" />
+          </Menu>
+          <Border Classes="vsep" />
+          <!-- Undo and redo have a name and a tooltip, not only the icon. -->
+          <Button Classes="ghost icon" Command="{Binding UndoCommand}" VerticalAlignment="Center"
+                  ToolTip.Tip="Undo (Ctrl+Z)" AutomationProperties.Name="Undo">
+            <PathIcon Data="{DynamicResource Icon.Undo}" />
+          </Button>
+          <Button Classes="ghost icon" Command="{Binding RedoCommand}" VerticalAlignment="Center"
+                  ToolTip.Tip="Redo (Ctrl+Y)" AutomationProperties.Name="Redo">
+            <PathIcon Data="{DynamicResource Icon.Redo}" />
+          </Button>
+          <Border Classes="vsep" />
+          <Button Classes="ghost" Content="Completeaza cu stare-capcana" Command="{Binding CompleteWithTrapCommand}"
+                  VerticalAlignment="Center" />
+        </StackPanel>
+        <!-- The free part of the row: drag to move, double-click to maximize (no title text). -->
+        <Border chrome:WindowDecorationProperties.ElementRole="TitleBar" Background="Transparent" />
+      </DockPanel>
+    </Border>
+
+    <Border DockPanel.Dock="Bottom" Classes="statusbar">
+      <TextBlock Text="{Binding StatusMessage}" TextTrimming="CharacterEllipsis" />
+    </Border>
+
+    <Grid>
+      <Grid.ColumnDefinitions>
+        <ColumnDefinition Width="{StaticResource Size.SidePanel}" />
+        <ColumnDefinition Width="Auto" />
+        <ColumnDefinition Width="*" />
+      </Grid.ColumnDefinitions>
+
+      <!-- The canvas on a plain line grid. -->
+      <Panel Grid.Column="2">
+        <Border Background="{DynamicResource Brush.CanvasPaper}" />
+        <ScrollViewer HorizontalScrollBarVisibility="Auto" VerticalScrollBarVisibility="Auto">
+          <!-- the simulation is shown on the drawing. -->
+          <controls:DfaCanvas Document="{Binding Session.Document}"
+                              Mode="{Binding CurrentCanvasMode}"
+                              HighlightedState="{Binding Simulator.CurrentState}"
+                              HighlightKind="{Binding Simulator.HighlightKind}"
+                              HighlightedEdge="{Binding Simulator.LastEdge}">
+            <!-- Editing errors go to the status bar. -->
+            <i:Interaction.Behaviors>
+              <ia:EventTriggerBehavior EventName="StatusMessage">
+                <ia:InvokeCommandAction Command="{Binding ShowStatusCommand}" />
+              </ia:EventTriggerBehavior>
+              <ia:EventTriggerBehavior EventName="StateClicked">
+                <ia:InvokeCommandAction Command="{Binding StateClickedCommand}" />
+              </ia:EventTriggerBehavior>
+            </i:Interaction.Behaviors>
+          </controls:DfaCanvas>
+        </ScrollViewer>
+        
+        <!-- Empty state: how to start; it lets double-clicks through to the canvas. -->
+        <StackPanel IsVisible="{Binding IsDocumentEmpty}" IsHitTestVisible="False" MaxWidth="320"
+                    HorizontalAlignment="Center" VerticalAlignment="Center" Spacing="{DynamicResource Gap.Group}">
+          <Panel HorizontalAlignment="Center">
+            <Ellipse Classes="ghost-state" />
+            <TextBlock Classes="mono muted" Text="q0" HorizontalAlignment="Center" VerticalAlignment="Center" />
+          </Panel>
+          <TextBlock Classes="title" Text="Incepe cu o stare" HorizontalAlignment="Center" />
+          <TextBlock Classes="muted" TextWrapping="Wrap" TextAlignment="Center"
+                     Text="Double-click oriunde pentru a adauga o stare. Shift + drag de la o stare la alta pentru a adauga o tranzitie." />
+          <TextBlock Classes="muted small" TextWrapping="Wrap" TextAlignment="Center"
+                     Text="Sau deschide un exemplu din meniul Exemple." />
+        </StackPanel>
+      </Panel>
+
+      <GridSplitter Grid.Column="1" Classes="grip" ResizeDirection="Columns" />
+
+      <TabControl Grid.Column="0" SelectedIndex="{Binding SelectedTabIndex}">
+        <!-- Order matches MainTab: itor, Simulator, Tests. -->
+        <TabItem Header="Editare">
+          <!-- the alphabet and the classes, with the δ table below. -->
+          <Border Classes="tab-body">
+            <DockPanel>
+              <editor:EditorPanel DockPanel.Dock="Top" DataContext="{Binding Editor}"
+                                  Margin="{DynamicResource Margin.SectionBottom}" />
+              <table:TransitionTablePanel DataContext="{Binding Table}" />
+            </DockPanel>
+          </Border>
+        </TabItem>
+        <TabItem Header="Simulare">
+          <Border Classes="tab-body">
+            <simulator:SimulatorPanel DataContext="{Binding Simulator}" />
+          </Border>
+        </TabItem>
+        <TabItem Header="Teste">
+          <Border Classes="tab-body">
+            <simulator:BatchTestPanel DataContext="{Binding BatchTests}" />
+          </Border>
+        </TabItem>
+      </TabControl>
+    </Grid>
+  </DockPanel>
+</Window>
