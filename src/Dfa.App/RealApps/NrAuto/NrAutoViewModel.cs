@@ -22,13 +22,12 @@ public sealed partial class NrAutoViewModel : ObservableObject
         _run = new DfaRun(_document.Dfa, "");
     }
 
-    // Lowercase letters automatically become uppercase.
     public string Text
     {
         get => _text;
         set
         {
-            var text = value.ToUpperInvariant();
+            var text = value;
             if (text.Length == _text.Length + 1 && text.StartsWith(_text, StringComparison.Ordinal))
             {
                 _run.Append(text[^1]);
