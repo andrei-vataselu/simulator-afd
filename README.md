@@ -19,6 +19,22 @@ dotnet run --project src/Dfa.App
 - Undo / Redo, salvare si incarcare in format JSON, exemple gata facute (meniul Exemple).
 - **NrAuto** (meniul NrAuto): scrii un numar de inmatriculare si vezi in timp real in ce stare este automatul; butonul "Arata automatul" deschide simulatorul pe acelasi cuvant.
 
+## Formatul acceptat de NrAuto
+
+Un numar are trei parti, separate prin cate un spatiu: codul judetului, cifrele si 3 litere.
+
+| Exemplu | Rezultat | De ce |
+|---|---|---|
+| `B 12 ABC` | acceptat | Bucuresti, 2 cifre |
+| `B 123 ABC` | acceptat | Bucuresti, 3 cifre |
+| `CJ 12 ABC` | acceptat | judet din 2 litere, 2 cifre |
+| `CJ 123 ABC` | respins | 3 cifre sunt permise doar pentru B |
+| `A 12 ABC` | respins | o singura litera este permisa doar pentru B |
+| `CJ12ABC` | respins | lipsesc spatiile |
+| `cj 12 abc` | respins | se folosesc doar litere mari |
+
+Automatul verifica doar formatul, nu si daca judetul exista: `XY 12 ABC` este acceptat.
+
 ## Structura
 
 | Folder | Continut |
